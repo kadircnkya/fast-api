@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fastshop-api:latest
+    container_name: fastshop-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/fastshop.db
+      - APP_NAME=FastShop API
+      - APP_VERSION=0.1.0
+    volumes:
+      # SQLite veritabanını container dışında sakla (kalıcı veri)
+      - fastshop_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  fastshop_data:
+    driver: local

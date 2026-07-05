@@ -1,0 +1,53 @@
+# Git
+.git
+.gitignore
+
+# Python önbelleği
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Sanal ortam
+.venv/
+venv/
+env/
+
+# Geliştirme araçları
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+*.cover
+
+# Testler (production image'a girmez)
+tests/
+
+# IDE dosyaları
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS dosyaları
+.DS_Store
+Thumbs.db
+
+# Proje yapılandırma (runtime'da gerekli değil)
+*.md
+.github/
+
+# SQLite (production'da harici DB kullanılır)
+*.db
+*.sqlite
+
+# Ortam dosyaları
+.env
+.env.*
+
+# Docker dosyaları (kendini hariç tutmaya gerek yok ama temiz kalır)
+Dockerfile*
+docker-compose*.yml
